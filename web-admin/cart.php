@@ -1421,7 +1421,7 @@ include '../assets/php/admin_sidebar.php';
                     if (w) { w.document.write(customFrame.srcdoc); w.document.close(); w.focus(); w.print(); }
                 } else {
                     const w = window.open('', '_blank', 'width=820,height=900');
-                    if (w) { w.document.write('<!doctype html><html><head><title>Invoice Preview</title><script src="https://cdn.tailwindcss.com"><\/script></head><body class="p-6">' + visualPrev.outerHTML + '</body></html>'); w.document.close(); w.focus(); setTimeout(() => w.print(), 400); }
+                    if (w) { w.document.write('<!doctype html><html><head><title>Invoice Preview</title><link rel="stylesheet" href="' + (window.baseUrl || '') + 'assets/css/admin.css"></head><body class="p-6">' + visualPrev.outerHTML + '</body></html>'); w.document.close(); w.focus(); setTimeout(() => w.print(), 400); }
                 }
             });
 

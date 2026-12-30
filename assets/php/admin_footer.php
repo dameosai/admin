@@ -52,27 +52,11 @@ if (!isset($base_url)) {
     </div>
 </div>
 
+<!-- Admin Panel JavaScript Actions (Single standalone bundle) -->
 <script defer src="<?php echo $base_url; ?>assets/js/admin.js?v=<?php echo filemtime(dirname(__DIR__, 2) . '/assets/js/admin.js'); ?>"></script>
-<!-- Admin Panel JavaScript Actions (Standalone, zero public storefront bloat) -->
-<script src="<?php echo $base_url; ?>assets/js/admin.js?v=<?php echo filemtime(dirname(__DIR__, 2) . '/assets/js/admin.js'); ?>"></script>
 <script>
-(function() {
-    function initAdminMotion() {
-        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        document.querySelectorAll('#admin-viewport section, #admin-viewport article').forEach(function(el) {
-            if (!el.hasAttribute('data-aos')) el.setAttribute('data-aos', 'fade-up');
-        });
-        if (window.AOS && !reduced) window.AOS.init({ duration: 400, once: true, offset: 20, easing: 'ease-out-cubic' });
-        if (reduced) document.querySelectorAll('[data-aos]').forEach(function(el) { el.removeAttribute('data-aos'); });
-        window.setTimeout(function() {
-            if (!window.AOS) document.querySelectorAll('[data-aos]').forEach(function(el) { el.removeAttribute('data-aos'); });
-        }, 1200);
-    }
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initAdminMotion, { once: true });
-    else initAdminMotion();
-})();
-
-    document.getElementById("year").textContent = new Date().getFullYear();
+    const yearEl = document.getElementById("year");
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
 </script>
 
 <!-- Reply/Send Email Global Popup Modal -->

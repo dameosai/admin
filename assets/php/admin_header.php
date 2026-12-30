@@ -47,46 +47,15 @@ $logo_path = $global_settings['logo_path'] ?? '';
     <title><?php echo isset($page_title) ? h($page_title) . " - " . h($site_name) . " Admin" : h($site_name) . " - Admin Control Panel"; ?></title>
     <?php if (in_array($current_page, ['learning', 'internship', 'services'], true)): ?>
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css">
-        <link rel="stylesheet" href="<?php echo h($base_url); ?>assets/css/admin.css">
         <script defer src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"></script>
-        <script defer src="<?php echo h($base_url); ?>assets/js/admin.js"></script>
     <?php endif; ?>
     
     <!-- Sreda Font & Google Fonts Fallback -->
     <link href="https://fonts.cdnfonts.com/css/sreda" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            fontFamily: {
-              sans: ['Sreda', 'Roboto Slab', 'Inter', 'sans-serif'],
-              display: ['Sreda', 'Roboto Slab', 'Inter', 'sans-serif'],
-              heading: ['Sreda', 'Roboto Slab', 'Inter', 'sans-serif'],
-            }
-          }
-        }
-      }
-    </script>
-    <script>
-      (function() {
-        document.documentElement.setAttribute("data-theme", "light");
-        document.documentElement.classList.remove("dark");
-        localStorage.setItem("dameosai_theme", "light");
-      })();
-    </script>
-    
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="<?php echo $base_url; ?>assets/css/style.css?v=<?php echo filemtime(dirname(__DIR__, 2) . '/assets/css/style.css'); ?>" />
+    <!-- Standalone Admin CSS (No Tailwind / No Bootstrap) -->
     <link rel="stylesheet" href="<?php echo $base_url; ?>assets/css/admin.css?v=<?php echo filemtime(dirname(__DIR__, 2) . '/assets/css/admin.css'); ?>" />
-    <link rel="stylesheet" href="<?php echo $base_url; ?>assets/css/admin.css?v=<?php echo filemtime(dirname(__DIR__, 2) . '/assets/css/admin.css'); ?>" />
-    <link rel="preload" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet"></noscript>
-    <script defer src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
-    <noscript><style>#preloader{display:none!important}[data-aos]{opacity:1!important;transform:none!important}</style></noscript>
     
     <!-- Iconify Icons (Deferred for faster first paint) -->
     <script defer src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
@@ -95,46 +64,8 @@ $logo_path = $global_settings['logo_path'] ?? '';
         window.baseUrl = "<?php echo $base_url; ?>";
         window.isLoggedIn = true;
     </script>
-    <script type="text/javascript">
-        (function(c,l,a,r,i,t,y){
-            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-        })(window, document, "clarity", "script", "100akgwotys");
-    </script>
 </head>
 <body class="admin-modern bg-[#f8fafc] text-[#0a0a0a] font-sans min-h-screen">
-
-    <!-- Skeleton Loading Overlay -->
-    <div id="preloader" class="fixed inset-0 z-[9999] bg-[#f8fafc] transition-opacity duration-200 overflow-hidden p-6">
-      <div class="max-w-7xl mx-auto space-y-6 animate-pulse">
-        <div class="flex items-center justify-between h-12">
-          <div class="h-7 w-36 bg-slate-200 rounded-lg"></div>
-          <div class="h-9 w-28 bg-slate-200 rounded-full"></div>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-          <div class="h-28 bg-white rounded-2xl border border-slate-200/80"></div>
-          <div class="h-28 bg-white rounded-2xl border border-slate-200/80"></div>
-          <div class="h-28 bg-white rounded-2xl border border-slate-200/80"></div>
-          <div class="h-28 bg-white rounded-2xl border border-slate-200/80"></div>
-        </div>
-        <div class="h-64 bg-white rounded-2xl border border-slate-200/80"></div>
-      </div>
-    </div>
-    <script>
-      function hidePreloader() {
-        const loader = document.getElementById('preloader');
-        if (loader && loader.style.display !== 'none') {
-          loader.style.opacity = '0';
-          setTimeout(() => {
-            loader.style.display = 'none';
-          }, 200);
-        }
-      }
-      document.addEventListener('DOMContentLoaded', hidePreloader);
-      window.addEventListener('load', hidePreloader);
-      setTimeout(hidePreloader, 400);
-    </script>
 
     <!-- Admin Wrapper Grid -->
     <div class="flex min-h-screen relative overflow-hidden" id="admin-viewport">
