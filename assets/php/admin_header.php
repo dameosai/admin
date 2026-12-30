@@ -3,15 +3,19 @@
  * Dameosai - Admin Panel Header
  */
 ob_start();
-// Include database config and force admin privileges
-require_once dirname(__DIR__, 2) . '/db/config.php';
+// Include centralized config (loads db.php, error-message.php & all shared modules)
+if (!defined('DAMEOS_PORTAL')) {
+    define('DAMEOS_PORTAL', 'admin');
+}
 $liveRoot = '/home/sites/31a/f/ff536b85a5';
 $centralRoot = is_file($liveRoot . '/.env') ? $liveRoot : dirname(__DIR__, 3);
-$errorMsgModule = $centralRoot . '/components/components/error-message.php';
-if (is_file($errorMsgModule)) {
-    require_once $errorMsgModule;
+$centralConfig = $centralRoot . '/components/db/config.php';
+if (is_file($centralConfig)) {
+    require_once $centralConfig;
 }
-require_admin();
+if (function_exists('require_admin')) {
+    require_admin();
+}
 
 // Determine base URL relative to admin directory
 $base_url = app_base_url();
