@@ -47,9 +47,9 @@ $logo_path = $global_settings['logo_path'] ?? '';
     <title><?php echo isset($page_title) ? h($page_title) . " - " . h($site_name) . " Admin" : h($site_name) . " - Admin Control Panel"; ?></title>
     <?php if (in_array($current_page, ['learning', 'internship', 'services'], true)): ?>
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css">
-        <link rel="stylesheet" href="<?php echo h($base_url); ?>assets/css/admin-date-picker.css">
+        <link rel="stylesheet" href="<?php echo h($base_url); ?>assets/css/admin.css">
         <script defer src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"></script>
-        <script defer src="<?php echo h($base_url); ?>assets/js/admin-date-picker.js"></script>
+        <script defer src="<?php echo h($base_url); ?>assets/js/admin.js"></script>
     <?php endif; ?>
     
     <!-- Sreda Font & Google Fonts Fallback -->
@@ -81,8 +81,8 @@ $logo_path = $global_settings['logo_path'] ?? '';
     
     <!-- Custom CSS -->
     <link rel="stylesheet" href="<?php echo $base_url; ?>assets/css/style.css?v=<?php echo filemtime(dirname(__DIR__, 2) . '/assets/css/style.css'); ?>" />
-    <link rel="stylesheet" href="<?php echo $base_url; ?>assets/css/admin-settings.css?v=<?php echo filemtime(dirname(__DIR__, 2) . '/assets/css/admin-settings.css'); ?>" />
-    <link rel="stylesheet" href="<?php echo $base_url; ?>assets/css/admin-workspace.css?v=<?php echo filemtime(dirname(__DIR__, 2) . '/assets/css/admin-workspace.css'); ?>" />
+    <link rel="stylesheet" href="<?php echo $base_url; ?>assets/css/admin.css?v=<?php echo filemtime(dirname(__DIR__, 2) . '/assets/css/admin.css'); ?>" />
+    <link rel="stylesheet" href="<?php echo $base_url; ?>assets/css/admin.css?v=<?php echo filemtime(dirname(__DIR__, 2) . '/assets/css/admin.css'); ?>" />
     <link rel="preload" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet"></noscript>
     <script defer src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>

@@ -52,7 +52,7 @@ if (!isset($base_url)) {
     </div>
 </div>
 
-<script defer src="<?php echo $base_url; ?>assets/js/admin-settings.js?v=<?php echo filemtime(dirname(__DIR__, 2) . '/assets/js/admin-settings.js'); ?>"></script>
+<script defer src="<?php echo $base_url; ?>assets/js/admin.js?v=<?php echo filemtime(dirname(__DIR__, 2) . '/assets/js/admin.js'); ?>"></script>
 <!-- Admin Panel JavaScript Actions (Standalone, zero public storefront bloat) -->
 <script src="<?php echo $base_url; ?>assets/js/admin.js?v=<?php echo filemtime(dirname(__DIR__, 2) . '/assets/js/admin.js'); ?>"></script>
 <script>
