@@ -3,7 +3,6 @@
  * Dameosai - Admin Support Tickets Manager
  */
 require_once dirname(__DIR__) . '/assets/helper/helper.php';
-require_once dirname(__DIR__) . '/assets/php/admin_pagination.php';
 require_admin();
 
 // Run auto-close ticket cleanup: auto-close replied tickets older than 24 hours

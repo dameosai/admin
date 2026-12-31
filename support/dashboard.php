@@ -18,7 +18,7 @@ try {
     $recent_messages = [];
 }
 try {
-    $recent_tickets = support_db()->query('SELECT id, ticket_no, subject, status, created_at FROM support_tickets ORDER BY id DESC LIMIT 8')->fetchAll(PDO::FETCH_ASSOC) ?: [];
+    $recent_tickets = support_db()->query('SELECT id, ticket_id, subject, status, created_at FROM support_tickets ORDER BY id DESC LIMIT 8')->fetchAll(PDO::FETCH_ASSOC) ?: [];
 } catch (Throwable $e) {
     $recent_tickets = [];
 }
@@ -101,7 +101,7 @@ try {
                     <tbody class="divide-y divide-slate-100">
                         <?php foreach ($recent_tickets as $t): ?>
                         <tr>
-                            <td class="py-2.5 pr-3 font-semibold text-[#0a0a0a]"><?php echo h((string) ($t['ticket_no'] ?? ('#' . $t['id']))); ?></td>
+                            <td class="py-2.5 pr-3 font-semibold text-[#0a0a0a]"><?php echo h((string) ($t['ticket_id'] ?? ('#' . $t['id']))); ?></td>
                             <td class="py-2.5 pr-3 text-slate-600"><?php echo h((string) ($t['subject'] ?? '—')); ?></td>
                             <td class="py-2.5"><span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 font-semibold text-[10px]"><?php echo h((string) ($t['status'] ?? '')); ?></span></td>
                         </tr>

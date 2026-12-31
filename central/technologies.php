@@ -2,7 +2,6 @@
 /**
  * Dameosai - Admin Tech Stack Manager
  */
-require_once dirname(__DIR__) . '/assets/php/admin_pagination.php';
 $page_title = "Manage Tech Stack";
 require_once dirname(__DIR__) . '/assets/helper/helper.php';
 require_admin();

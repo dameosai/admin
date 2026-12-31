@@ -6,7 +6,6 @@
 $page_title      = 'Manage Users';
 $required_portal = 'central';
 require_once dirname(__DIR__) . '/assets/helper/helper.php';
-require_once dirname(__DIR__) . '/assets/php/admin_pagination.php';
 admin_require_portal_access('central');
 
 $current_user = admin_current_user() ?? [];

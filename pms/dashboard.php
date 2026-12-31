@@ -12,7 +12,7 @@ $stats = admin_get_module_stats('pms');
 
 $recent_quotes = [];
 try {
-    $recent_quotes = dai_db()->query('SELECT id, name, email, service_type, status, created_at FROM quote_requests ORDER BY id DESC LIMIT 10')->fetchAll(PDO::FETCH_ASSOC) ?: [];
+    $recent_quotes = dai_db()->query('SELECT id, name, email, service, created_at FROM quote_requests ORDER BY id DESC LIMIT 10')->fetchAll(PDO::FETCH_ASSOC) ?: [];
 } catch (Throwable $e) {
     $recent_quotes = [];
 }
@@ -68,8 +68,8 @@ try {
                     <tr>
                         <td class="py-2.5 pr-3 font-medium text-[#0a0a0a]"><?php echo h((string) ($q['name'] ?? '—')); ?></td>
                         <td class="py-2.5 pr-3 text-slate-600"><?php echo h((string) ($q['email'] ?? '—')); ?></td>
-                        <td class="py-2.5 pr-3 text-slate-600"><?php echo h((string) ($q['service_type'] ?? '—')); ?></td>
-                        <td class="py-2.5 pr-3"><span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 font-semibold text-[10px]"><?php echo h((string) ($q['status'] ?? '')); ?></span></td>
+                        <td class="py-2.5 pr-3 text-slate-600"><?php echo h((string) ($q['service'] ?? '—')); ?></td>
+                        <td class="py-2.5 pr-3"><span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 font-semibold text-[10px]">Received</span></td>
                         <td class="py-2.5 text-slate-500 whitespace-nowrap"><?php echo h((string) ($q['created_at'] ?? '')); ?></td>
                     </tr>
                     <?php endforeach; ?>

@@ -13,7 +13,7 @@ $stats = admin_get_module_stats('web');
 $recent_orders = [];
 $recent_posts  = [];
 try {
-    $recent_orders = dai_db()->query('SELECT id, order_no, customer_name, grand_total, status, created_at FROM orders ORDER BY id DESC LIMIT 8')->fetchAll(PDO::FETCH_ASSOC) ?: [];
+    $recent_orders = dai_db()->query('SELECT id, order_no, user_id, grand_total, currency_code, status, created_at FROM orders ORDER BY id DESC LIMIT 8')->fetchAll(PDO::FETCH_ASSOC) ?: [];
 } catch (Throwable $e) {
     $recent_orders = [];
 }
@@ -74,8 +74,8 @@ try {
                         <?php foreach ($recent_orders as $o): ?>
                         <tr>
                             <td class="py-2.5 pr-3 font-semibold text-[#0a0a0a]"><?php echo h((string) ($o['order_no'] ?? ('#' . $o['id']))); ?></td>
-                            <td class="py-2.5 pr-3 text-slate-600"><?php echo h((string) ($o['customer_name'] ?? '—')); ?></td>
-                            <td class="py-2.5 pr-3 font-semibold"><?php echo h(number_format((float) ($o['grand_total'] ?? 0), 2)); ?></td>
+                            <td class="py-2.5 pr-3 text-slate-600"><?php echo h((string) ($o['user_id'] ?? '—')); ?></td>
+                            <td class="py-2.5 pr-3 font-semibold"><?php echo h((string) ($o['currency_code'] ?? 'PKR') . ' ' . number_format((float) ($o['grand_total'] ?? 0), 2)); ?></td>
                             <td class="py-2.5"><span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 font-semibold text-[10px]"><?php echo h((string) ($o['status'] ?? '')); ?></span></td>
                         </tr>
                         <?php endforeach; ?>

@@ -2,7 +2,6 @@
 /**
  * Dameosai - Admin Promotions & Subscriber Manager
  */
-require_once dirname(__DIR__) . '/assets/php/admin_pagination.php';
 
 $page_title = "Promotions & Subscribers";
 require_once dirname(__DIR__) . '/assets/helper/helper.php';

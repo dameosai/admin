@@ -3,7 +3,6 @@
  * Dameosai - Admin License API logs and tester page
  */
 require_once dirname(__DIR__) . '/assets/helper/helper.php';
-require_once dirname(__DIR__) . '/assets/php/admin_pagination.php';
 require_admin();
 
 // Handle AJAX actions (POST + CSRF required)

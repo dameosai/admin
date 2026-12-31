@@ -3,7 +3,6 @@
  * Dameosai - Admin Portal Google Analytics Configuration
  */
 require_once dirname(__DIR__) . '/assets/helper/helper.php';
-require_once dirname(__DIR__) . '/assets/php/admin_pagination.php';
 require_admin();
 
 // First-party order reporting; Google Analytics traffic is not imported here.

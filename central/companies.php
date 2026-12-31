@@ -2,7 +2,6 @@
 /**
  * Dameosai - Admin Companies Manager
  */
-require_once dirname(__DIR__) . '/assets/php/admin_pagination.php';
 $page_title = "Manage Group Companies";
 require_once dirname(__DIR__) . '/assets/helper/helper.php';
 require_admin();

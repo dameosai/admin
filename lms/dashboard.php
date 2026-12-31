@@ -12,7 +12,7 @@ $stats = admin_get_module_stats('lms');
 
 $recent_apps = [];
 try {
-    $recent_apps = lms_db()->query('SELECT id, full_name, email, status, created_at FROM learning_applications ORDER BY id DESC LIMIT 10')->fetchAll(PDO::FETCH_ASSOC) ?: [];
+    $recent_apps = lms_db()->query('SELECT id, name, email, status, created_at FROM learning_applications ORDER BY id DESC LIMIT 10')->fetchAll(PDO::FETCH_ASSOC) ?: [];
 } catch (Throwable $e) {
     $recent_apps = [];
 }
@@ -65,7 +65,7 @@ try {
                 <tbody class="divide-y divide-slate-100">
                     <?php foreach ($recent_apps as $app): ?>
                     <tr>
-                        <td class="py-2.5 pr-3 font-medium text-[#0a0a0a]"><?php echo h((string) ($app['full_name'] ?? '—')); ?></td>
+                        <td class="py-2.5 pr-3 font-medium text-[#0a0a0a]"><?php echo h((string) ($app['name'] ?? '—')); ?></td>
                         <td class="py-2.5 pr-3 text-slate-600"><?php echo h((string) ($app['email'] ?? '—')); ?></td>
                         <td class="py-2.5 pr-3"><span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 font-semibold text-[10px]"><?php echo h((string) ($app['status'] ?? '')); ?></span></td>
                         <td class="py-2.5 text-slate-500 whitespace-nowrap"><?php echo h((string) ($app['created_at'] ?? '')); ?></td>

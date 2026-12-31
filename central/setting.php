@@ -3,7 +3,6 @@
  * Dameosai - Admin Portal Site Settings & Page Metadata Manager
  */
 require_once dirname(__DIR__) . '/assets/helper/helper.php';
-require_once dirname(__DIR__) . '/assets/php/admin_pagination.php';
 require_admin();
 
 $settings_sections = [

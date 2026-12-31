@@ -5,7 +5,6 @@
 $page_title = "Manage Blog & Insights";
 require_once dirname(__DIR__) . '/assets/helper/helper.php';
 require_admin();
-require_once '../assets/php/admin_pagination.php';
 
 $error_message = $_SESSION['flash_admin_blog_error'] ?? '';
 $success_message = $_SESSION['flash_admin_blog_success'] ?? '';

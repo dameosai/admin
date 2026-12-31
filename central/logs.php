@@ -2,7 +2,6 @@
 /**
  * Dameosai - Admin Activity Log Panel
  */
-require_once dirname(__DIR__) . '/assets/php/admin_pagination.php';
 $page_title = "Activity Logs";
 require_once dirname(__DIR__) . '/assets/helper/helper.php';
 require_admin();
