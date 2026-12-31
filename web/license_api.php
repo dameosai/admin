@@ -161,15 +161,15 @@ try {
 $bound_keys = [];
 try {
     $stmt = $pdo->query("
-        SELECT pk.*, s.title as service_title, o.order_no, u.name as user_name 
-        FROM product_keys pk 
-        JOIN services s ON pk.service_id = s.id 
+        SELECT pk.*, s.title as service_title, o.order_no, o.user_id AS order_user_id
+        FROM product_keys pk
+        JOIN services s ON pk.service_id = s.id
         LEFT JOIN orders o ON pk.order_id = o.id 
-        LEFT JOIN users u ON o.user_id = u.id 
         WHERE pk.domain IS NOT NULL AND pk.domain != '' 
         ORDER BY pk.assigned_at DESC, pk.id DESC
     ");
     $bound_keys = $stmt->fetchAll();
+    admin_attach_users($bound_keys, 'order_user_id', ['user_name' => 'name']);
 } catch (PDOException $e) {}
 $bound_keys_pagination = admin_paginate_items($bound_keys, 'bound_page');
 $bound_keys = $bound_keys_pagination['items'];

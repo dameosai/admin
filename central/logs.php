@@ -73,12 +73,14 @@ if ($current_page > $total_pages && $total_pages > 0) {
 $logs = [];
 try {
     if ($filter !== 'all') {
-        $stmt = $pdo->prepare("SELECT l.*, u.name as user_name FROM activity_logs l LEFT JOIN users u ON l.user_id = u.id WHERE l.log_type = ? ORDER BY l.id DESC LIMIT $limit OFFSET $offset");
+        $stmt = $pdo->prepare("SELECT l.* FROM activity_logs l WHERE l.log_type = ? ORDER BY l.id DESC LIMIT $limit OFFSET $offset");
         $stmt->execute([$filter]);
         $logs = $stmt->fetchAll();
+        admin_attach_users($logs, 'user_id', ['user_name' => 'name']);
     } else {
-        $stmt = $pdo->query("SELECT l.*, u.name as user_name FROM activity_logs l LEFT JOIN users u ON l.user_id = u.id ORDER BY l.id DESC LIMIT $limit OFFSET $offset");
+        $stmt = $pdo->query("SELECT l.* FROM activity_logs l ORDER BY l.id DESC LIMIT $limit OFFSET $offset");
         $logs = $stmt->fetchAll();
+        admin_attach_users($logs, 'user_id', ['user_name' => 'name']);
     }
 } catch (PDOException $e) {
     // Fail silently

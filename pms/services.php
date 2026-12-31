@@ -37,15 +37,15 @@ if (isset($_GET['action']) && $_GET['action'] === 'get_keys') {
     if ($service_id > 0) {
         try {
             $stmt = $pdo->prepare("
-                SELECT pk.*, o.order_no, u.name as user_name 
-                FROM product_keys pk 
+                SELECT pk.*, o.order_no, o.user_id AS order_user_id
+                FROM product_keys pk
                 LEFT JOIN orders o ON pk.order_id = o.id 
-                LEFT JOIN users u ON o.user_id = u.id 
                 WHERE pk.service_id = ? 
                 ORDER BY pk.id DESC
             ");
             $stmt->execute([$service_id]);
             $keys = $stmt->fetchAll(PDO::FETCH_ASSOC);
+            admin_attach_users($keys, 'order_user_id', ['user_name' => 'name']);
         } catch (PDOException $e) {}
     }
     echo json_encode($keys);

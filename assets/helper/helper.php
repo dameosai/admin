@@ -22,15 +22,55 @@ if (is_file($centralCfg)) {
     require_once $centralCfg;
 }
 
-if (session_status() === PHP_SESSION_NONE) {
-    session_set_cookie_params([
-        'lifetime' => 0,
-        'path'     => '/',
-        'secure'   => function_exists('dameos_is_https') ? dameos_is_https() : false,
-        'httponly' => true,
-        'samesite' => 'Lax',
-    ]);
+if (function_exists('dameos_start_session')) {
+    dameos_start_session();
+} elseif (session_status() === PHP_SESSION_NONE) {
     @session_start();
+}
+
+// Table-aware multi-DB PDO router so every legacy admin page automatically hits its exact DB
+if (class_exists('DameosRoutingPDO')) {
+    $pdo = new DameosRoutingPDO('admin');
+}
+
+if (!function_exists('admin_attach_users')) {
+    /**
+     * Batch-hydrates user fields from auth_db() onto rows from another DB (zero cross-DB JOINs, zero N+1).
+     * @param array<int, array<string, mixed>> $rows
+     * @param array<string, string> $fieldMap ['target_col' => 'users_col']
+     */
+    function admin_attach_users(array &$rows, string $idKey = 'user_id', array $fieldMap = ['user_name' => 'name']): void
+    {
+        $ids = [];
+        foreach ($rows as $row) {
+            $uid = trim((string) ($row[$idKey] ?? ''));
+            if ($uid !== '') {
+                $ids[$uid] = true;
+            }
+        }
+        $userMap = [];
+        if (!empty($ids)) {
+            try {
+                $idList = array_keys($ids);
+                $ph     = implode(',', array_fill(0, count($idList), '?'));
+                $stmt   = auth_db()->prepare("SELECT id, name, email, company_name, first_name, last_name FROM users WHERE id IN ($ph)");
+                $stmt->execute($idList);
+                foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $u) {
+                    $userMap[(string) $u['id']] = $u;
+                }
+            } catch (Throwable $e) {
+                admin_log('db', 'warning', 'user_hydrate_failed', 'Failed batch-hydrating users from auth_db.', ['error' => $e->getMessage()]);
+            }
+        }
+        foreach ($rows as &$row) {
+            $uid = trim((string) ($row[$idKey] ?? ''));
+            $u   = $userMap[$uid] ?? [];
+            foreach ($fieldMap as $targetCol => $srcCol) {
+                $row[$targetCol] = $u[$srcCol] ?? null;
+            }
+        }
+        unset($row);
+    }
 }
 
 /* ------------------------------------------------------------

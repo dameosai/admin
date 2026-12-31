@@ -273,9 +273,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         
         try {
             // Get order and user details
-            $o_stmt = $pdo->prepare("SELECT o.*, u.email, u.name FROM orders o JOIN users u ON o.user_id = u.id WHERE o.id = ?");
+            $o_stmt = $pdo->prepare("SELECT o.* FROM orders o WHERE o.id = ?");
             $o_stmt->execute([$order_id]);
             $order_info = $o_stmt->fetch();
+            if ($order_info) { $tmp = [$order_info]; admin_attach_users($tmp, 'user_id', ['email' => 'email', 'name' => 'name']); $order_info = $tmp[0]; }
             
             if ($order_info) {
                 $pm = strtolower(trim((string)($order_info['payment_method'] ?? 'bank')));
@@ -539,31 +540,22 @@ $zip_files = [];
 try {
     if ($tab === 'carts') {
         $carts = $pdo->query("
-            SELECT 
-                c.user_id, 
-                u.name AS username, 
-                u.email AS user_email, 
-                u.company_name, 
-                COUNT(c.service_id) AS total_items, 
-                SUM(s.price * c.quantity) AS total_value, 
-                MAX(c.created_at) AS last_updated 
-            FROM cart c 
-            JOIN users u ON c.user_id = u.id 
-            JOIN services s ON c.service_id = s.id 
-            GROUP BY c.user_id 
+            SELECT c.user_id, COUNT(c.service_id) AS total_items, SUM(s.price * c.quantity) AS total_value, MAX(c.created_at) AS last_updated
+            FROM cart c
+            JOIN services s ON c.service_id = s.id
+            GROUP BY c.user_id
             ORDER BY last_updated DESC
         ")->fetchAll();
+        admin_attach_users($carts, 'user_id', ['username' => 'name', 'user_email' => 'email', 'company_name' => 'company_name']);
     } elseif ($tab === 'orders') {
         $order_type = strtolower(trim((string)($_GET['order_type'] ?? 'bank')));
         if (!in_array($order_type, ['bank', 'gateway'], true)) {
             $order_type = 'bank';
         }
         $all_orders = $pdo->query("
-            SELECT o.*, u.name AS username, u.email AS user_email, u.company_name 
-            FROM orders o 
-            JOIN users u ON o.user_id = u.id 
-            ORDER BY o.id DESC
+            SELECT o.* FROM orders o ORDER BY o.id DESC
         ")->fetchAll();
+        admin_attach_users($all_orders, 'user_id', ['username' => 'name', 'user_email' => 'email', 'company_name' => 'company_name']);
         $bank_orders = [];
         $gateway_orders = [];
         foreach ($all_orders as $ord) {
