@@ -23,7 +23,7 @@ register_shutdown_function(static function (): void {
     }
     echo json_encode(['success' => false, 'message' => 'Email service could not complete the request. Check server logs before retrying.']);
 });
-require_once dirname(__DIR__) . '/db/config.php';
+require_once dirname(__DIR__) . '/assets/helper/helper.php';
 try {
     require_admin();
 } catch (Throwable $e) {

@@ -2,7 +2,7 @@
 /**
  * Dameosai - Admin Learning Portal & Applications Manager
  */
-require_once dirname(__DIR__) . '/db/config.php';
+require_once dirname(__DIR__) . '/assets/helper/helper.php';
 require_once dirname(__DIR__) . '/assets/php/admin_pagination.php';
 require_admin();
 ensure_learning_details_token_columns($pdo);

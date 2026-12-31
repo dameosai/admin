@@ -3,25 +3,22 @@
  * Dameosai - Admin Panel Header
  */
 ob_start();
-// Include centralized config (loads db.php, error-message.php & all shared modules)
-if (!defined('DAMEOS_PORTAL')) {
-    define('DAMEOS_PORTAL', 'admin');
-}
-$liveRoot = '/home/sites/31a/f/ff536b85a5';
-$centralRoot = is_file($liveRoot . '/.env') ? $liveRoot : dirname(__DIR__, 3);
-$centralConfig = $centralRoot . '/components/db/config.php';
-if (is_file($centralConfig)) {
-    require_once $centralConfig;
-}
+// Include single central admin helper (loads components/db/config.php, db.php, error-message.php & $global_settings)
+require_once dirname(__DIR__) . '/helper/helper.php';
 if (function_exists('require_admin')) {
     require_admin();
 }
 
 // Determine base URL relative to admin directory
-$base_url = app_base_url();
+$base_url = function_exists('app_base_url') ? app_base_url() : admin_site_url();
 
-// Active page helper
-$current_page = basename($_SERVER['SCRIPT_NAME'], '.php');
+// Active page helper & automatic per-page log (logs/admin-{page}.log)
+$current_page = basename((string) ($_SERVER['SCRIPT_NAME'] ?? 'dashboard'), '.php');
+if (function_exists('admin_log')) {
+    admin_log($current_page, 'info', 'page_view', 'Admin page rendered.', [
+        'method' => (string) ($_SERVER['REQUEST_METHOD'] ?? 'GET'),
+    ]);
+}
 function is_admin_active($page, $current_page) {
     return $current_page === $page 
         ? 'bg-[#0066ff] text-white shadow-md shadow-[#0066ff]/20' 

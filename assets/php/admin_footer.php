@@ -12,15 +12,16 @@ if (!isset($base_url)) {
 <div class="admin-workspace-footer mt-12 pt-8 border-t border-slate-200 text-center flex flex-col md:flex-row justify-between items-center gap-4 text-slate-500 text-xs">
     <p>
         &copy; <span id="year"></span>
-        <a href="<?php echo $base_url; ?>" class="hover:text-[#0066ff] transition-colors font-semibold">Dameosai</a>. All rights reserved.
+        <a href="<?php echo h(function_exists('admin_dai_url') ? admin_dai_url() : $base_url); ?>" class="hover:text-[#0066ff] transition-colors font-semibold">Dameosai</a>. All rights reserved.
     </p>
 
     <div>
         <ul class="flex flex-wrap justify-center gap-x-4 gap-y-2 text-sm">
-            <li><a href="<?php echo $base_url; ?>policies/privacy-policy" class="hover:text-[#0066ff] transition-colors">Privacy Policy</a></li>
-            <li><a href="<?php echo $base_url; ?>policies/term-and-condition" class="hover:text-[#0066ff] transition-colors">Terms of Service</a></li>
-            <li><a href="<?php echo $base_url; ?>policies/refund-policy" class="hover:text-[#0066ff] transition-colors">Refund Policy</a></li>
-            <li><a href="<?php echo $base_url; ?>policies/cookies" class="hover:text-[#0066ff] transition-colors">Cookie Policy</a></li>
+            <li><a href="<?php echo h(function_exists('admin_policies_url') ? admin_policies_url('privacy-policy') : $base_url . 'policies/privacy-policy'); ?>" class="hover:text-[#0066ff] transition-colors">Privacy Policy</a></li>
+            <li><a href="<?php echo h(function_exists('admin_policies_url') ? admin_policies_url('term-and-condition') : $base_url . 'policies/term-and-condition'); ?>" class="hover:text-[#0066ff] transition-colors">Terms of Service</a></li>
+            <li><a href="<?php echo h(function_exists('admin_policies_url') ? admin_policies_url('refund-policy') : $base_url . 'policies/refund-policy'); ?>" class="hover:text-[#0066ff] transition-colors">Refund Policy</a></li>
+            <li><a href="<?php echo h(function_exists('admin_policies_url') ? admin_policies_url('cookies') : $base_url . 'policies/cookies'); ?>" class="hover:text-[#0066ff] transition-colors">Cookie Policy</a></li>
+            <li><a href="<?php echo h(function_exists('admin_policies_url') ? admin_policies_url('account-deletion') : $base_url . 'policies/account-deletion'); ?>" class="hover:text-[#0066ff] transition-colors">Account Deletion</a></li>
         </ul>
     </div>
 </div>

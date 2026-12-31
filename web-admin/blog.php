@@ -3,7 +3,7 @@
  * Dameosai - Admin Blog & Publication Manager
  */
 $page_title = "Manage Blog & Insights";
-require_once dirname(__DIR__) . '/db/config.php';
+require_once dirname(__DIR__) . '/assets/helper/helper.php';
 require_admin();
 require_once '../assets/php/admin_pagination.php';
 

@@ -2,11 +2,10 @@
 /**
  * Dameosai - Admin Promotions & Subscriber Manager
  */
-require_once '../db/config.php';
 require_once dirname(__DIR__) . '/assets/php/admin_pagination.php';
 
 $page_title = "Promotions & Subscribers";
-require_once dirname(__DIR__) . '/db/config.php';
+require_once dirname(__DIR__) . '/assets/helper/helper.php';
 require_admin();
 
 $error_message = $_SESSION['flash_admin_promotion_error'] ?? '';

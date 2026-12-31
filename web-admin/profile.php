@@ -3,7 +3,7 @@
  * Dameosai - Admin Profile Panel
  */
 $page_title = "Admin Profile";
-require_once dirname(__DIR__) . '/db/config.php';
+require_once dirname(__DIR__) . '/assets/helper/helper.php';
 require_admin();
 
 $error_message = $_SESSION['flash_admin_profile_error'] ?? '';

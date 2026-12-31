@@ -2,7 +2,7 @@
 /**
  * Dameosai - WordPress-Style Blog Creation & SEO Editor
  */
-require_once dirname(__DIR__) . '/db/config.php';
+require_once dirname(__DIR__) . '/assets/helper/helper.php';
 require_admin();
 
 // Handle AJAX Quick-Add (Category & Tag) before rendering HTML
