@@ -1,0 +1,35 @@
+Options -Indexes -MultiViews
+RewriteEngine On
+
+# Force HTTPS on production hosts (skip localhost/loopback)
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$ [NC]
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+# Block direct HTTP access to internal helper & layout template directories
+RewriteRule ^assets/(helper|php)/ - [F,L,NC]
+RewriteRule ^(\.git|\.env|composer\.(json|lock)|README\.md) - [F,L,NC]
+
+# Auto-strip .php extension for GET requests
+RewriteCond %{REQUEST_METHOD} =GET
+RewriteCond %{THE_REQUEST} \s/+(.+?)\.php(?:[\s?]|$) [NC]
+RewriteRule ^ /%1 [R=301,L,NE]
+
+# Internally resolve clean URLs to .php files
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.php -f
+RewriteRule ^(.+?)/?$ $1.php [L]
+
+# Central Error Pages
+ErrorDocument 401 https://dameosai.com/system/errors/401
+ErrorDocument 403 https://dameosai.com/system/errors/403
+ErrorDocument 404 https://dameosai.com/system/errors/404
+ErrorDocument 500 https://dameosai.com/system/errors/500
+ErrorDocument 503 https://dameosai.com/system/errors/503
+
+# Security Headers
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

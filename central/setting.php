@@ -920,7 +920,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $_SESSION['admin_settings_error'] = $error_message ?? '';
     $_SESSION['admin_settings_success'] = $success_message;
     $return_query = http_build_query(['tab' => $tab, 'page' => $selected_page]);
-    header('Location: ' . app_base_url() . 'admin/setting?' . $return_query, true, 303);
+    header('Location: ' . admin_module_url('central/setting') . '?' . $return_query, true, 303);
     exit;
 }
 

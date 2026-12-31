@@ -145,7 +145,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $success_message = ($reply_message !== '' ? "Ticket reply saved successfully." : "Ticket status updated successfully.") . $notification_message;
                 log_activity('system', 'Updated Support Ticket', "ID: $ticket_id\nStatus set to: $manual_status");
                 $_SESSION['flash_admin_support_success'] = $success_message;
-                header('Location: ' . app_base_url() . 'admin/support?tickets_page=' . max(1, (int)($_GET['tickets_page'] ?? 1)), true, 303);
+                header('Location: ' . admin_module_url('support/support') . '?tickets_page=' . max(1, (int)($_GET['tickets_page'] ?? 1)), true, 303);
                 exit;
             } else {
                 $error_message = "Ticket record not found.";
