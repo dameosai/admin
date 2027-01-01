@@ -354,13 +354,13 @@ include '../assets/php/admin_sidebar.php';
                 <!-- Filters & Actions -->
                 <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
                     <div class="flex flex-wrap items-center gap-2">
-                        <a href="license_api.php?filter=all" class="px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all <?php echo $filter === 'all' ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/20' : 'bg-slate-50 text-slate-655 hover:bg-slate-100' ?>">
+                        <a href="license_api?filter=all" class="px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all <?php echo $filter === 'all' ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/20' : 'bg-slate-50 text-slate-655 hover:bg-slate-100' ?>">
                             All Hits
                         </a>
-                        <a href="license_api.php?filter=success" class="px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all <?php echo $filter === 'success' ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/20' : 'bg-slate-50 text-slate-655 hover:bg-slate-100' ?>">
+                        <a href="license_api?filter=success" class="px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all <?php echo $filter === 'success' ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/20' : 'bg-slate-50 text-slate-655 hover:bg-slate-100' ?>">
                             Success
                         </a>
-                        <a href="license_api.php?filter=failed" class="px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all <?php echo $filter === 'failed' ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/20' : 'bg-slate-50 text-slate-655 hover:bg-slate-100' ?>">
+                        <a href="license_api?filter=failed" class="px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all <?php echo $filter === 'failed' ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/20' : 'bg-slate-50 text-slate-655 hover:bg-slate-100' ?>">
                             Failures
                         </a>
                     </div>
@@ -434,7 +434,7 @@ include '../assets/php/admin_sidebar.php';
                         </div>
                         <div class="flex items-center gap-1">
                             <?php if ($current_page > 1): ?>
-                                <a href="license_api.php?filter=<?php echo urlencode($filter); ?>&page=<?php echo $current_page - 1; ?>" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-slate-650 hover:bg-slate-100 transition-colors text-xs font-bold flex items-center gap-1 cursor-pointer">
+                                <a href="license_api?filter=<?php echo urlencode($filter); ?>&page=<?php echo $current_page - 1; ?>" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-slate-650 hover:bg-slate-100 transition-colors text-xs font-bold flex items-center gap-1 cursor-pointer">
                                     <span class="iconify" data-icon="solar:arrow-left-bold"></span> Prev
                                 </a>
                             <?php endif; ?>
@@ -444,13 +444,13 @@ include '../assets/php/admin_sidebar.php';
                             $end_page = min($total_pages, $start_page + 4);
                             for ($p = $start_page; $p <= $end_page; $p++):
                             ?>
-                                <a href="license_api.php?filter=<?php echo urlencode($filter); ?>&page=<?php echo $p; ?>" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all <?php echo $p === $current_page ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/10' : 'bg-slate-50 text-slate-655 hover:bg-slate-100' ?>">
+                                <a href="license_api?filter=<?php echo urlencode($filter); ?>&page=<?php echo $p; ?>" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all <?php echo $p === $current_page ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/10' : 'bg-slate-50 text-slate-655 hover:bg-slate-100' ?>">
                                     <?php echo $p; ?>
                                 </a>
                             <?php endfor; ?>
 
                             <?php if ($current_page < $total_pages): ?>
-                                <a href="license_api.php?filter=<?php echo urlencode($filter); ?>&page=<?php echo $current_page + 1; ?>" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-slate-650 hover:bg-slate-100 transition-colors text-xs font-bold flex items-center gap-1 cursor-pointer">
+                                <a href="license_api?filter=<?php echo urlencode($filter); ?>&page=<?php echo $current_page + 1; ?>" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-slate-650 hover:bg-slate-100 transition-colors text-xs font-bold flex items-center gap-1 cursor-pointer">
                                     Next <span class="iconify" data-icon="solar:arrow-right-bold"></span>
                                 </a>
                             <?php endif; ?>
@@ -608,7 +608,7 @@ include '../assets/php/admin_sidebar.php';
             <h3 class="font-heading font-extrabold text-base text-slate-900 font-bold">Clear API logs?</h3>
             <p class="text-xs text-slate-500 leading-relaxed">Are you sure you want to clear the logs with status "<span class="font-semibold uppercase"><?php echo h($filter); ?></span>"? This operation is irreversible.</p>
         </div>
-        <form method="POST" action="license_api.php?filter=<?php echo urlencode($filter); ?>" class="flex gap-3">
+        <form method="POST" action="license_api?filter=<?php echo urlencode($filter); ?>" class="flex gap-3">
             <input type="hidden" name="clear_logs" value="1">
             <input type="hidden" name="csrf_token" value="<?php echo generate_csrf_token(); ?>">
             <button type="button" onclick="closeClearLogsModal()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl text-xs transition-colors cursor-pointer border border-slate-200/40">Cancel</button>

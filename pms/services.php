@@ -2215,7 +2215,7 @@ function fetchKeysList(serviceId) {
     const listBody = document.getElementById('keys-list-body');
     listBody.innerHTML = '<tr><td colspan="5" class="p-4 text-center text-slate-400">Fetching licenses...</td></tr>';
     
-    fetch('services.php?action=get_keys&service_id=' + serviceId)
+    fetch('services?action=get_keys&service_id=' + serviceId)
         .then(res => res.json())
         .then(data => {
             if (data.length === 0) {

@@ -156,7 +156,7 @@ if (mailFormEl) {
         submitBtn.innerHTML = '<span class="iconify text-lg animate-spin" data-icon="solar:spinner-bold"></span> Dispatching...';
 
         const formData = new FormData(this);
-        const path = window.adminMailEndpoint || (window.baseUrl + 'support/send_email.php');
+        const path = window.adminMailEndpoint || (window.baseUrl + 'support/send_email');
 
         fetch(path, {
             method: 'POST',

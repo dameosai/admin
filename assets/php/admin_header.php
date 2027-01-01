@@ -123,7 +123,7 @@ if ($logo_path !== '') {
     <script>
         window.baseUrl = <?php echo json_encode($base_url); ?>;
         window.adminSiteUrl = <?php echo json_encode($admin_abs_url); ?>;
-        window.adminMailEndpoint = <?php echo json_encode(admin_module_url('support/send_email.php')); ?>;
+        window.adminMailEndpoint = <?php echo json_encode(admin_module_url('support/send_email')); ?>;
         window.isLoggedIn = true;
     </script>
 </head>
