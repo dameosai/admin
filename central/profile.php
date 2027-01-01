@@ -15,7 +15,9 @@ unset($_SESSION['flash_admin_profile_error'], $_SESSION['flash_admin_profile_suc
 $userId = (string) ($current_user['id'] ?? '');
 
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
-    if (!isset($_POST['csrf_token']) || !verify_csrf_token($_POST['csrf_token'])) {
+    if (function_exists('dameos_post_exceeded_limit') && dameos_post_exceeded_limit()) {
+        $error_message = 'The selected image exceeds the server upload size limit. Please choose a smaller image.';
+    } elseif (!isset($_POST['csrf_token']) || !verify_csrf_token($_POST['csrf_token'])) {
         $error_message = 'Security token check failed. Please refresh and try again.';
     } else {
         $res = dameos_profile_update($userId, $_POST, $_FILES['avatar_image'] ?? null);
