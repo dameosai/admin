@@ -410,7 +410,11 @@ if (!function_exists('admin_require_portal_access')) {
     {
         $user = admin_current_user();
         if ($user === null) {
-            $loginUrl = admin_auth_url('login');
+            $scheme   = (function_exists('dameos_is_https') && dameos_is_https()) ? 'https' : 'http';
+            $host     = (string) ($_SERVER['HTTP_HOST'] ?? '');
+            $reqUri   = (string) ($_SERVER['REQUEST_URI'] ?? '/');
+            $currUrl  = $host !== '' ? ($scheme . '://' . $host . $reqUri) : '';
+            $loginUrl = admin_auth_url('login' . ($currUrl !== '' ? '?redirect=' . rawurlencode($currUrl) : ''));
             header('Location: ' . ($loginUrl !== '/' ? $loginUrl : '/login'), true, 302);
             exit;
         }
@@ -422,14 +426,14 @@ if (!function_exists('admin_require_portal_access')) {
                 'role'    => $role,
                 'portal'  => $portal,
             ]);
-            http_response_code(403);
             if (function_exists('dameos_error_page_url')) {
                 $errUrl = dameos_error_page_url(403);
                 if ($errUrl !== '' && str_starts_with($errUrl, 'http')) {
-                    echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>403 Forbidden</title></head><body style="font-family:Inter,sans-serif;padding:48px;text-align:center;"><h1>403 — Access Denied</h1><p>You do not have permission to access this portal.</p><p><a href="' . h($errUrl) . '">Details</a></p></body></html>';
+                    header('Location: ' . $errUrl, true, 302);
                     exit;
                 }
             }
+            http_response_code(403);
             exit('403 Forbidden — Access Denied.');
         }
     }

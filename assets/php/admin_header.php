@@ -13,7 +13,11 @@ if (!empty($skip_portal_guard)) {
     // Used by admin/index.php: user must be logged in and have access to at least one admin module
     $current_user = admin_current_user();
     if ($current_user === null) {
-        $loginUrl = admin_auth_url('login');
+        $scheme   = (function_exists('dameos_is_https') && dameos_is_https()) ? 'https' : 'http';
+        $host     = (string) ($_SERVER['HTTP_HOST'] ?? '');
+        $reqUri   = (string) ($_SERVER['REQUEST_URI'] ?? '/');
+        $currUrl  = $host !== '' ? ($scheme . '://' . $host . $reqUri) : '';
+        $loginUrl = admin_auth_url('login' . ($currUrl !== '' ? '?redirect=' . rawurlencode($currUrl) : ''));
         header('Location: ' . ($loginUrl !== '/' ? $loginUrl : '/login'), true, 302);
         exit;
     }
@@ -30,6 +34,10 @@ if (!empty($skip_portal_guard)) {
             'user_id' => (string) ($current_user['id'] ?? ''),
             'role'    => $user_role,
         ]);
+        if (function_exists('dameos_error_page_url')) {
+            header('Location: ' . dameos_error_page_url(403), true, 302);
+            exit;
+        }
         http_response_code(403);
         exit('403 Forbidden — You do not have permission to access the Admin Panel.');
     }
