@@ -362,6 +362,14 @@ if (!function_exists('admin_current_user')) {
             return $current_user;
         }
 
+        if (function_exists('dameos_sso_current_user')) {
+            $ssoUser = dameos_sso_current_user();
+            if (is_array($ssoUser)) {
+                $current_user = $ssoUser;
+                return $ssoUser;
+            }
+        }
+
         $uid = (string) ($_SESSION['auth_user_id'] ?? ($_SESSION['user_id'] ?? ''));
         if ($uid === '') {
             return null;
