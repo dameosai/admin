@@ -409,6 +409,46 @@ if (!function_exists('admin_redirect_url_for_role')) {
     }
 }
 
+if (!function_exists('admin_is_mobile_or_tablet')) {
+    /**
+     * Detects mobile phones and tablets via Client Hints + User-Agent.
+     */
+    function admin_is_mobile_or_tablet(): bool
+    {
+        if (PHP_SAPI === 'cli') {
+            return false;
+        }
+        if (($_SERVER['HTTP_SEC_CH_UA_MOBILE'] ?? '') === '?1') {
+            return true;
+        }
+        $ua = (string) ($_SERVER['HTTP_USER_AGENT'] ?? '');
+        return preg_match('/Android|iPhone|iPad|iPod|Tablet|Kindle|Silk|PlayBook|Mobile|IEMobile|Opera Mini|webOS|BlackBerry/i', $ua) === 1;
+    }
+}
+
+if (!function_exists('admin_enforce_desktop_only')) {
+    /**
+     * Restricts the Admin Panel to desktop viewports/devices.
+     * Redirects mobile & tablet clients immediately to SITE_URL (dameosai.com).
+     */
+    function admin_enforce_desktop_only(): void
+    {
+        if (!admin_is_mobile_or_tablet()) {
+            return;
+        }
+        $expectsJson = strpos(strtolower((string) ($_SERVER['HTTP_ACCEPT'] ?? '')), 'application/json') !== false;
+        if ($expectsJson) {
+            http_response_code(403);
+            header('Content-Type: application/json; charset=UTF-8');
+            echo json_encode(['success' => false, 'message' => 'Admin Panel is only available on desktop devices.']);
+            exit;
+        }
+        $dest = admin_dai_url();
+        header('Location: ' . ($dest !== '' && $dest !== '/' ? $dest : 'https://dameosai.com/'), true, 302);
+        exit;
+    }
+}
+
 if (!function_exists('admin_require_portal_access')) {
     /**
      * Server-side authorization guard called on every protected admin page.
@@ -416,6 +456,7 @@ if (!function_exists('admin_require_portal_access')) {
      */
     function admin_require_portal_access(string $portal): void
     {
+        admin_enforce_desktop_only();
         $user = admin_current_user();
         if ($user === null) {
             $scheme   = (function_exists('dameos_is_https') && dameos_is_https()) ? 'https' : 'http';

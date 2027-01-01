@@ -5,6 +5,7 @@
  */
 ob_start();
 require_once dirname(__DIR__) . '/helper/helper.php';
+admin_enforce_desktop_only();
 
 $current_module = admin_current_module();
 $current_page   = basename((string) ($_SERVER['SCRIPT_NAME'] ?? 'dashboard'), '.php');
@@ -88,6 +89,19 @@ if ($logo_path !== '') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Restrict Admin Portal to Desktop (>= 1024px): instant redirect to SITE_URL on mobile/tablet -->
+    <script>
+        (function () {
+            var siteUrl = <?php echo json_encode(admin_dai_url() !== '/' ? admin_dai_url() : 'https://dameosai.com/'); ?>;
+            function checkDesktopViewport() {
+                if (window.innerWidth < 1024) {
+                    window.location.replace(siteUrl);
+                }
+            }
+            checkDesktopViewport();
+            window.addEventListener('resize', checkDesktopViewport);
+        })();
+    </script>
     <?php if ($favicon_href !== ''): ?>
         <link rel="icon" type="image/png" href="<?php echo h($favicon_href); ?>" />
     <?php endif; ?>
