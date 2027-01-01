@@ -282,14 +282,7 @@ $logo_display = $logo_href ?? '';
         <!-- Header Actions -->
         <div class="flex items-center gap-4">
             <a href="<?php echo h(admin_module_url('central/profile')); ?>" class="flex items-center gap-3" title="My profile">
-                <?php if ($admin_avatar_src !== ''): ?>
-                    <img src="<?php echo h($admin_avatar_src); ?>" class="w-9 h-9 rounded-full object-cover border-2 border-[#0066ff]/20" alt="Admin avatar" onerror="this.hidden=true;this.nextElementSibling.classList.remove('hidden')">
-                    <div class="hidden w-9 h-9 rounded-full bg-[#eff6ff] text-[#0066ff] items-center justify-center border border-[#0066ff]/20"><span class="iconify text-xl" data-icon="solar:user-circle-bold"></span></div>
-                <?php else: ?>
-                    <div class="w-9 h-9 rounded-full bg-[#eff6ff] text-[#0066ff] flex items-center justify-center border border-[#0066ff]/20">
-                        <span class="iconify text-xl" data-icon="solar:user-circle-bold"></span>
-                    </div>
-                <?php endif; ?>
+                <?php echo dameos_render_avatar($active_user, ['size' => 36, 'font_size' => 13, 'alt' => $user_display_name]); ?>
                 <div class="hidden sm:block text-left">
                     <div class="text-xs font-bold text-[#0a0a0a] leading-tight"><?php echo h($user_display_name); ?></div>
                     <span class="text-[9px] text-slate-500 uppercase tracking-wider font-bold"><?php echo h(ucfirst($active_role)); ?></span>
