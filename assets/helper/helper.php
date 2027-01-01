@@ -53,7 +53,7 @@ if (!function_exists('admin_attach_users')) {
             try {
                 $idList = array_keys($ids);
                 $ph     = implode(',', array_fill(0, count($idList), '?'));
-                $stmt   = auth_db()->prepare("SELECT id, name, email, company_name, first_name, last_name FROM users WHERE id IN ($ph)");
+                $stmt   = auth_db()->prepare("SELECT id, name, email, phone, company_name, first_name, last_name FROM users WHERE id IN ($ph)");
                 $stmt->execute($idList);
                 foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $u) {
                     $userMap[(string) $u['id']] = $u;
